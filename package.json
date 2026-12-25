@@ -1,0 +1,14 @@
+{
+  "name": "slash402",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Slash402 — bonded optimistic x402 escrow with Reflector SEP-40 oracle slashing on Stellar Soroban",
+  "scripts": {
+    "demo:slash402": "node scripts/slash402-demo.mjs",
+    "serve:slash402": "node scripts/slash402-server.mjs"
+  },
+  "dependencies": {
+    "@stellar/stellar-sdk": "^17.5.0"
+  }
+}

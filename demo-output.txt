@@ -1,0 +1,85 @@
+
+> slash402@0.1.0 demo:slash402
+> node scripts/slash402-demo.mjs
+
+=== Slash402 Testnet End-to-End Demo ===
+RPC:      https://soroban-testnet.stellar.org
+XLM SAC:  CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC
+Oracle:   CCYOZJCOPG34LLQQ7N24YXBM7LL62R7ONMZ3G6WZAAYPB5OYKOMJRN63
+Config:   challenge_window_sec=10, max_oracle_age_sec=3600
+WASM:     dist/slash402.wasm (21153 bytes, sha256=4e677de5813513b2...)
+
+1) Creating & funding 3 fresh testnet accounts via friendbot...
+   buyer:            GCWASEK6V6JCXFIJNPBK35CC2WYDIU67E5RUNNOI4OSY4KNS6ZQK4GKX
+   honestProvider:   GC5WANE2N5RWT7PWX5NI6SKS7HK4E4Q35XRSO3H3BE6FP4FKAHC73GM3
+     ed25519_pk:     ebf9bf39de063ea919f615b16fad5891565f78d31dcd92bce0ba0f9f15e1adce
+   lyingProvider:    GDH6TQ7EGHLGHHCLUK57N7RYWZJAAFEGXRELLQILOZRNXAXP7AJX7N6I
+     ed25519_pk:     14a0ebdc8e1a34463f3f47830bf0fd710cfbbf9ad3b41819b320440b03e3c622
+
+2) Uploading + deploying dist/slash402.wasm...
+  upload wasm: b075ddad54f2541e7e7a792f1dd2364b87091f4a78250a31da1696e2ea262649
+    https://stellar.expert/explorer/testnet/tx/b075ddad54f2541e7e7a792f1dd2364b87091f4a78250a31da1696e2ea262649 (ledger 6437676, fee 0.0053341 XLM)
+  deploy slash402: 3a29c0a35652728706fe7beb366952476021dde5bb291e8cfb54733cf8d8b6dd
+    https://stellar.expert/explorer/testnet/tx/3a29c0a35652728706fe7beb366952476021dde5bb291e8cfb54733cf8d8b6dd (ledger 6437677, fee 0.0014938 XLM)
+   contract: CA3CV6JITZRWEXV7I6VPOSDMCRSX7MQ4LEOO5T32LTCLW4ELTR3KVNKG
+   explorer: https://stellar.expert/explorer/testnet/contract/CA3CV6JITZRWEXV7I6VPOSDMCRSX7MQ4LEOO5T32LTCLW4ELTR3KVNKG
+
+3) Initializing Slash402 contract...
+  initialize: 8c44ed951f032de03d7630c7316163990ba4308ef0030d2c66ade0d33f569b31
+    https://stellar.expert/explorer/testnet/tx/8c44ed951f032de03d7630c7316163990ba4308ef0030d2c66ade0d33f569b31 (ledger 6437678, fee 0.0039319 XLM)
+
+4) Reading live Reflector SEP-40 XLM price via simulation...
+   XLM/USD = 0.11790884987304 (raw=11790884987304, decimals=14, ts=1798212000, age=49s)
+
+5) Scene A (HONEST): bond 5 XLM -> open_job 1 XLM/2 XLM slash -> honest receipt -> wait 10s -> settle_job
+  sceneA deposit_bond (5 XLM): 65a3583a3a62681a12ea0546d0f42ac0feaa562ad5829a4a9913cbeee1cf53a3
+    https://stellar.expert/explorer/testnet/tx/65a3583a3a62681a12ea0546d0f42ac0feaa562ad5829a4a9913cbeee1cf53a3 (ledger 6437679, fee 0.0131252 XLM)
+  sceneA open_job: 7998bdc15aac6d940ca44cce21f1f2c96e32e2d7e12411e8da685f1719bb2947
+    https://stellar.expert/explorer/testnet/tx/7998bdc15aac6d940ca44cce21f1f2c96e32e2d7e12411e8da685f1719bb2947 (ledger 6437680, fee 0.0085178 XLM)
+   job_id: 1
+  sceneA submit_delivery (real price): 6ab8d48ac3dbf566a791db28a325f6ec115ab960c2261faace80af80e549cb44
+    https://stellar.expert/explorer/testnet/tx/6ab8d48ac3dbf566a791db28a325f6ec115ab960c2261faace80af80e549cb44 (ledger 6437681, fee 0.0009851 XLM)
+   waiting for challenge window (11s left; ledger=1798212064, challenge_until=1798212074)...
+   waiting for challenge window (11s left; ledger=1798212064, challenge_until=1798212074)...
+   waiting for challenge window (6s left; ledger=1798212069, challenge_until=1798212074)...
+   waiting for challenge window (6s left; ledger=1798212069, challenge_until=1798212074)...
+   waiting for challenge window (1s left; ledger=1798212074, challenge_until=1798212074)...
+   sceneA ready: ledger 6437684 closeTime=1798212079 > challenge_until=1798212074
+  sceneA settle_job: 65ed67a367769afbc0e8b3f1918a5a85539c41852ad16ac40c9c82b7a0f27c35
+    https://stellar.expert/explorer/testnet/tx/65ed67a367769afbc0e8b3f1918a5a85539c41852ad16ac40c9c82b7a0f27c35 (ledger 6437685, fee 0.0009909 XLM)
+   job 1 status: Settled
+   honest bond after: staked=5.0000000 XLM, locked=0.0000000 XLM
+   Balances (Scene A):
+     buyer          9999.9892402 -> 9998.9797315 XLM (net -1.0000000 XLM, gas -0.0095087 XLM, raw -1.0095087 XLM)
+     honestProvider 10000.0000000 -> 9995.9858897 XLM (net -4.0000000 XLM, gas -0.0141103 XLM, raw -4.0141103 XLM)
+     contract:       0.0000000 -> 5.0000000 XLM (delta +5.0000000 XLM)
+
+6) Scene B (LYING): bond 5 XLM -> open_job -> lying receipt (oracle * 1.30) -> dispute_oracle
+  sceneB deposit_bond (5 XLM): f1455a2cc9fcfdda0873503e92a958b803731e9474c1ef676f03d5e322a537db
+    https://stellar.expert/explorer/testnet/tx/f1455a2cc9fcfdda0873503e92a958b803731e9474c1ef676f03d5e322a537db (ledger 6437686, fee 0.0036654 XLM)
+   real oracle=11790884987304 (0.11790884987304), lying quote=15328150483495 (0.15328150483495, +3000 bps > max_dev_bps=200)
+  sceneB open_job: 49e05589e908467e4450d193f0decacad512b7b94b7e57ebff12fc968bf9f42e
+    https://stellar.expert/explorer/testnet/tx/49e05589e908467e4450d193f0decacad512b7b94b7e57ebff12fc968bf9f42e (ledger 6437687, fee 0.0085178 XLM)
+   job_id: 2
+  sceneB submit_delivery (oracle * 1.30): 6396e9b6cde7fc71087c7ea94519fbb7d5d580c5805d7393d3db47994123fe94
+    https://stellar.expert/explorer/testnet/tx/6396e9b6cde7fc71087c7ea94519fbb7d5d580c5805d7393d3db47994123fe94 (ledger 6437688, fee 0.0009851 XLM)
+  sceneB dispute_oracle (slash + refund): 2286fe23b005d87229139688c7be1bb90e971d45f53ec0640b954e6b2dacd7c2
+    https://stellar.expert/explorer/testnet/tx/2286fe23b005d87229139688c7be1bb90e971d45f53ec0640b954e6b2dacd7c2 (ledger 6437689, fee 0.0011296 XLM)
+   job 2 status: Slashed
+   lying bond after: staked=3.0000000 XLM, locked=0.0000000 XLM (2.0000000 XLM slashed)
+   Balances (Scene B):
+     buyer          9998.9797315 -> 10000.9700841 XLM (net +2.0000000 XLM, gas -0.0096474 XLM, raw +1.9903526 XLM)
+     lyingProvider  10000.0000000 -> 9994.9953495 XLM (net -5.0000000 XLM, gas -0.0046505 XLM, raw -5.0046505 XLM)
+     contract:       5.0000000 -> 8.0000000 XLM (delta +3.0000000 XLM)
+
+=== Overall Balances (Start -> End) ===
+   Balances (Overall):
+     buyer          9999.9892402 -> 10000.9700841 XLM (net +1.0000000 XLM, gas -0.0191561 XLM, raw +0.9808439 XLM)
+     honestProvider 10000.0000000 -> 9995.9858897 XLM (net -4.0000000 XLM, gas -0.0141103 XLM, raw -4.0141103 XLM)
+     lyingProvider  10000.0000000 -> 9994.9953495 XLM (net -5.0000000 XLM, gas -0.0046505 XLM, raw -5.0046505 XLM)
+     contract:       0.0000000 -> 8.0000000 XLM (delta +8.0000000 XLM)
+
+Saved full run log to /home/hatch/workspace/stellar-hacks/demo-run.json
+Contract:      CA3CV6JITZRWEXV7I6VPOSDMCRSX7MQ4LEOO5T32LTCLW4ELTR3KVNKG
+Scene A tx:    65ed67a367769afbc0e8b3f1918a5a85539c41852ad16ac40c9c82b7a0f27c35 (https://stellar.expert/explorer/testnet/tx/65ed67a367769afbc0e8b3f1918a5a85539c41852ad16ac40c9c82b7a0f27c35)
+Scene B tx:    2286fe23b005d87229139688c7be1bb90e971d45f53ec0640b954e6b2dacd7c2 (https://stellar.expert/explorer/testnet/tx/2286fe23b005d87229139688c7be1bb90e971d45f53ec0640b954e6b2dacd7c2)

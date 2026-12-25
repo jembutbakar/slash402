@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ArisanOrbit — rotating savings on Stellar</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; background: #0b1020; color: #e8ecf8; }
+  main { max-width: 720px; margin: 0 auto; padding: 48px 20px 80px; }
+  h1 { font-size: 2.4rem; margin: 0 0 8px; }
+  .sub { color: #aab4d4; font-size: 1.1rem; line-height: 1.55; }
+  .card { background: #141b33; border: 1px solid #26315c; border-radius: 14px; padding: 20px; margin: 20px 0; }
+  .card h2 { margin-top: 0; font-size: 1.05rem; letter-spacing: .04em; text-transform: uppercase; color: #8fd0ff; }
+  code { background: #0b1020; padding: 2px 6px; border-radius: 6px; word-break: break-all; }
+  a { color: #8fd0ff; }
+  ol li { margin: 10px 0; line-height: 1.5; }
+  .note { color: #aab4d4; font-size: .92rem; line-height: 1.55; }
+</style>
+</head>
+<body>
+<main>
+  <h1>🪐 ArisanOrbit</h1>
+  <p class="sub">Arisan — the rotating savings circle tens of millions of people in
+  Southeast Asia already use — enforced by a Soroban contract on Stellar instead of
+  trust, cash and a notebook. Nobody holds the pot. The last contribution of a round
+  pays the recipient automatically, in the same transaction.</p>
+
+  <div class="card">
+    <h2>Live on testnet</h2>
+    <p>Contract<br><code>CABBSLEYRHR64IN7G65Q7G2PYHNGCAHXZ5AUNZMSBPZAFVBLMO34ZJVV</code></p>
+    <p>
+      <a href="https://stellar.expert/explorer/testnet/contract/CABBSLEYRHR64IN7G65Q7G2PYHNGCAHXZ5AUNZMSBPZAFVBLMO34ZJVV">Contract on explorer</a> ·
+      <a href="https://stellar.expert/explorer/testnet/tx/818507172a5d7985761412bc8ae72cc8db191987b40d6465ee08bf0893193860">Round-1 payout tx</a>
+    </p>
+    <p class="note">Demo circle: 3 members × 1 XLM/round. Round 1 is complete —
+    Sari received the 3 XLM pot, round 2 is open with Budi next.</p>
+  </div>
+
+  <div class="card">
+    <h2>How a circle runs</h2>
+    <ol>
+      <li><code>initialize(admin, token, members, amount)</code> — members and payout order fixed in public.</li>
+      <li>Each member calls <code>contribute(member)</code> once per round; funds sit in the contract, untouchable.</li>
+      <li>Last contribution in → pot pays out to that round's recipient automatically.</li>
+      <li>Anyone can audit with <code>state()</code> and the <code>contrib</code>/<code>payout</code> events.</li>
+    </ol>
+  </div>
+
+  <p class="note">Run it yourself: <code>npm install &amp;&amp; npm run demo</code> — creates fresh
+  testnet accounts, deploys a new circle and plays a full round. Testnet only, not audited.</p>
+</main>
+</body>
+</html>

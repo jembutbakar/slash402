@@ -1,0 +1,499 @@
+{
+  "timestamp": "2026-12-25T15:21:45.857Z",
+  "network": "testnet",
+  "rpc_url": "https://soroban-testnet.stellar.org",
+  "wasm": {
+    "path": "dist/slash402.wasm",
+    "bytes": 21153,
+    "sha256": "4e677de5813513b22f16b7aa272e5b6bf42e444730f23351989393fe4f534a7f"
+  },
+  "contract_id": "CA3CV6JITZRWEXV7I6VPOSDMCRSX7MQ4LEOO5T32LTCLW4ELTR3KVNKG",
+  "contract_explorer": "https://stellar.expert/explorer/testnet/contract/CA3CV6JITZRWEXV7I6VPOSDMCRSX7MQ4LEOO5T32LTCLW4ELTR3KVNKG",
+  "xlm_sac": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+  "oracle_id": "CCYOZJCOPG34LLQQ7N24YXBM7LL62R7ONMZ3G6WZAAYPB5OYKOMJRN63",
+  "config": {
+    "challenge_window_sec": 10,
+    "max_oracle_age_sec": 3600,
+    "asset": "XLM",
+    "bond_amount_stroops": "50000000",
+    "job_price_stroops": "10000000",
+    "slash_amount_stroops": "20000000",
+    "max_dev_bps": 200,
+    "deadline_offset_sec": 300
+  },
+  "accounts": {
+    "buyer": "GCWASEK6V6JCXFIJNPBK35CC2WYDIU67E5RUNNOI4OSY4KNS6ZQK4GKX",
+    "honest_provider": {
+      "address": "GC5WANE2N5RWT7PWX5NI6SKS7HK4E4Q35XRSO3H3BE6FP4FKAHC73GM3",
+      "ed25519_pk": "ebf9bf39de063ea919f615b16fad5891565f78d31dcd92bce0ba0f9f15e1adce"
+    },
+    "lying_provider": {
+      "address": "GDH6TQ7EGHLGHHCLUK57N7RYWZJAAFEGXRELLQILOZRNXAXP7AJX7N6I",
+      "ed25519_pk": "14a0ebdc8e1a34463f3f47830bf0fd710cfbbf9ad3b41819b320440b03e3c622"
+    }
+  },
+  "scene_a_honest": {
+    "job_id": "1",
+    "job_nonce": "1",
+    "deadline": "1798212354",
+    "oracle_snapshot": {
+      "asset": "XLM",
+      "price": "11790884987304",
+      "decimals": 14,
+      "timestamp": "1798212000",
+      "ledger_sequence": 6437678,
+      "ledger_timestamp": "1798212049",
+      "age_sec": "49",
+      "human_price": "0.11790884987304"
+    },
+    "quoted_oracle_price": "11790884987304",
+    "req_hash": "00838eabc0007aa1b5b1d2332aecf692b60f027ae8a4c50b5a360c69bfe38f0e",
+    "resp_hash": "b4506a6fd3bae82ee8fff0da26f053739162a129d685336baa32dcb08b1f24bb",
+    "challenge_until": "1798212074",
+    "txs": {
+      "deposit_bond": {
+        "hash": "65a3583a3a62681a12ea0546d0f42ac0feaa562ad5829a4a9913cbeee1cf53a3",
+        "explorer": "https://stellar.expert/explorer/testnet/tx/65a3583a3a62681a12ea0546d0f42ac0feaa562ad5829a4a9913cbeee1cf53a3"
+      },
+      "open_job": {
+        "hash": "7998bdc15aac6d940ca44cce21f1f2c96e32e2d7e12411e8da685f1719bb2947",
+        "explorer": "https://stellar.expert/explorer/testnet/tx/7998bdc15aac6d940ca44cce21f1f2c96e32e2d7e12411e8da685f1719bb2947"
+      },
+      "submit_delivery": {
+        "hash": "6ab8d48ac3dbf566a791db28a325f6ec115ab960c2261faace80af80e549cb44",
+        "explorer": "https://stellar.expert/explorer/testnet/tx/6ab8d48ac3dbf566a791db28a325f6ec115ab960c2261faace80af80e549cb44"
+      },
+      "settle_job": {
+        "hash": "65ed67a367769afbc0e8b3f1918a5a85539c41852ad16ac40c9c82b7a0f27c35",
+        "explorer": "https://stellar.expert/explorer/testnet/tx/65ed67a367769afbc0e8b3f1918a5a85539c41852ad16ac40c9c82b7a0f27c35"
+      }
+    },
+    "final_job": {
+      "amount": "10000000",
+      "asset": "XLM",
+      "buyer": "GCWASEK6V6JCXFIJNPBK35CC2WYDIU67E5RUNNOI4OSY4KNS6ZQK4GKX",
+      "challenge_until": "1798212074",
+      "deadline": "1798212354",
+      "max_dev_bps": 200,
+      "provider": "GC5WANE2N5RWT7PWX5NI6SKS7HK4E4Q35XRSO3H3BE6FP4FKAHC73GM3",
+      "receipt_hash": "954ad7bc8f55f0928e9154afff807c4d8100768cb6defc7afb6bfe682c7b4de4",
+      "req_hash": "00838eabc0007aa1b5b1d2332aecf692b60f027ae8a4c50b5a360c69bfe38f0e",
+      "slash_amount": "20000000",
+      "status": [
+        "Settled"
+      ]
+    },
+    "balances_before": {
+      "wallets_stroops": {
+        "buyer": "99999892402",
+        "honestProvider": "100000000000",
+        "lyingProvider": "100000000000",
+        "contract": "0"
+      },
+      "wallets_xlm": {
+        "buyer": "9999.9892402",
+        "honestProvider": "10000.0000000",
+        "lyingProvider": "10000.0000000",
+        "contract": "0.0000000"
+      },
+      "bonds": {
+        "honestProvider": null,
+        "lyingProvider": null
+      }
+    },
+    "balances_after": {
+      "wallets_stroops": {
+        "buyer": "99989797315",
+        "honestProvider": "99959858897",
+        "lyingProvider": "100000000000",
+        "contract": "50000000"
+      },
+      "wallets_xlm": {
+        "buyer": "9998.9797315",
+        "honestProvider": "9995.9858897",
+        "lyingProvider": "10000.0000000",
+        "contract": "5.0000000"
+      },
+      "bonds": {
+        "honestProvider": {
+          "ed25519_pk": "ebf9bf39de063ea919f615b16fad5891565f78d31dcd92bce0ba0f9f15e1adce",
+          "locked": "0",
+          "staked": "50000000"
+        },
+        "lyingProvider": null
+      }
+    },
+    "deltas": {
+      "buyer": {
+        "before_stroops": "99999892402",
+        "after_stroops": "99989797315",
+        "before_xlm": "9999.9892402",
+        "after_xlm": "9998.9797315",
+        "raw_delta_stroops": "-10095087",
+        "raw_delta_xlm": "-1.0095087",
+        "fees_paid_stroops": "95087",
+        "fees_paid_xlm": "0.0095087",
+        "protocol_delta_stroops": "-10000000",
+        "protocol_delta_xlm": "-1.0000000"
+      },
+      "honestProvider": {
+        "before_stroops": "100000000000",
+        "after_stroops": "99959858897",
+        "before_xlm": "10000.0000000",
+        "after_xlm": "9995.9858897",
+        "raw_delta_stroops": "-40141103",
+        "raw_delta_xlm": "-4.0141103",
+        "fees_paid_stroops": "141103",
+        "fees_paid_xlm": "0.0141103",
+        "protocol_delta_stroops": "-40000000",
+        "protocol_delta_xlm": "-4.0000000"
+      },
+      "lyingProvider": {
+        "before_stroops": "100000000000",
+        "after_stroops": "100000000000",
+        "before_xlm": "10000.0000000",
+        "after_xlm": "10000.0000000",
+        "raw_delta_stroops": "0",
+        "raw_delta_xlm": "+0.0000000",
+        "fees_paid_stroops": "0",
+        "fees_paid_xlm": "0.0000000",
+        "protocol_delta_stroops": "0",
+        "protocol_delta_xlm": "+0.0000000"
+      },
+      "contract": {
+        "before_stroops": "0",
+        "after_stroops": "50000000",
+        "before_xlm": "0.0000000",
+        "after_xlm": "5.0000000",
+        "raw_delta_stroops": "50000000",
+        "raw_delta_xlm": "+5.0000000"
+      }
+    }
+  },
+  "scene_b_lying": {
+    "job_id": "2",
+    "job_nonce": "2",
+    "deadline": "1798212389",
+    "oracle_snapshot": {
+      "asset": "XLM",
+      "price": "11790884987304",
+      "decimals": 14,
+      "timestamp": "1798212000",
+      "ledger_sequence": 6437686,
+      "ledger_timestamp": "1798212089",
+      "age_sec": "89",
+      "human_price": "0.11790884987304"
+    },
+    "quoted_oracle_price": "15328150483495",
+    "deviation_bps": 3000,
+    "req_hash": "3fdd9d319178b749c52e9dd2ae00cb6df53d06ed11fa77b7c19f60ebc9559cc7",
+    "resp_hash": "444d840a914aa616da9a4fedebbe07105edae7341ef81674b153e5606761d40f",
+    "txs": {
+      "deposit_bond": {
+        "hash": "f1455a2cc9fcfdda0873503e92a958b803731e9474c1ef676f03d5e322a537db",
+        "explorer": "https://stellar.expert/explorer/testnet/tx/f1455a2cc9fcfdda0873503e92a958b803731e9474c1ef676f03d5e322a537db"
+      },
+      "open_job": {
+        "hash": "49e05589e908467e4450d193f0decacad512b7b94b7e57ebff12fc968bf9f42e",
+        "explorer": "https://stellar.expert/explorer/testnet/tx/49e05589e908467e4450d193f0decacad512b7b94b7e57ebff12fc968bf9f42e"
+      },
+      "submit_delivery": {
+        "hash": "6396e9b6cde7fc71087c7ea94519fbb7d5d580c5805d7393d3db47994123fe94",
+        "explorer": "https://stellar.expert/explorer/testnet/tx/6396e9b6cde7fc71087c7ea94519fbb7d5d580c5805d7393d3db47994123fe94"
+      },
+      "dispute_oracle": {
+        "hash": "2286fe23b005d87229139688c7be1bb90e971d45f53ec0640b954e6b2dacd7c2",
+        "explorer": "https://stellar.expert/explorer/testnet/tx/2286fe23b005d87229139688c7be1bb90e971d45f53ec0640b954e6b2dacd7c2"
+      }
+    },
+    "final_job": {
+      "amount": "10000000",
+      "asset": "XLM",
+      "buyer": "GCWASEK6V6JCXFIJNPBK35CC2WYDIU67E5RUNNOI4OSY4KNS6ZQK4GKX",
+      "challenge_until": "1798212109",
+      "deadline": "1798212389",
+      "max_dev_bps": 200,
+      "provider": "GDH6TQ7EGHLGHHCLUK57N7RYWZJAAFEGXRELLQILOZRNXAXP7AJX7N6I",
+      "receipt_hash": "37f374e930ac4ea618cc8f0a1a1588e47732cafd7464d17470287834fc972254",
+      "req_hash": "3fdd9d319178b749c52e9dd2ae00cb6df53d06ed11fa77b7c19f60ebc9559cc7",
+      "slash_amount": "20000000",
+      "status": [
+        "Slashed"
+      ]
+    },
+    "balances_before": {
+      "wallets_stroops": {
+        "buyer": "99989797315",
+        "honestProvider": "99959858897",
+        "lyingProvider": "100000000000",
+        "contract": "50000000"
+      },
+      "wallets_xlm": {
+        "buyer": "9998.9797315",
+        "honestProvider": "9995.9858897",
+        "lyingProvider": "10000.0000000",
+        "contract": "5.0000000"
+      },
+      "bonds": {
+        "honestProvider": {
+          "ed25519_pk": "ebf9bf39de063ea919f615b16fad5891565f78d31dcd92bce0ba0f9f15e1adce",
+          "locked": "0",
+          "staked": "50000000"
+        },
+        "lyingProvider": null
+      }
+    },
+    "balances_after": {
+      "wallets_stroops": {
+        "buyer": "100009700841",
+        "honestProvider": "99959858897",
+        "lyingProvider": "99949953495",
+        "contract": "80000000"
+      },
+      "wallets_xlm": {
+        "buyer": "10000.9700841",
+        "honestProvider": "9995.9858897",
+        "lyingProvider": "9994.9953495",
+        "contract": "8.0000000"
+      },
+      "bonds": {
+        "honestProvider": {
+          "ed25519_pk": "ebf9bf39de063ea919f615b16fad5891565f78d31dcd92bce0ba0f9f15e1adce",
+          "locked": "0",
+          "staked": "50000000"
+        },
+        "lyingProvider": {
+          "ed25519_pk": "14a0ebdc8e1a34463f3f47830bf0fd710cfbbf9ad3b41819b320440b03e3c622",
+          "locked": "0",
+          "staked": "30000000"
+        }
+      }
+    },
+    "deltas": {
+      "buyer": {
+        "before_stroops": "99989797315",
+        "after_stroops": "100009700841",
+        "before_xlm": "9998.9797315",
+        "after_xlm": "10000.9700841",
+        "raw_delta_stroops": "19903526",
+        "raw_delta_xlm": "+1.9903526",
+        "fees_paid_stroops": "96474",
+        "fees_paid_xlm": "0.0096474",
+        "protocol_delta_stroops": "20000000",
+        "protocol_delta_xlm": "+2.0000000"
+      },
+      "honestProvider": {
+        "before_stroops": "99959858897",
+        "after_stroops": "99959858897",
+        "before_xlm": "9995.9858897",
+        "after_xlm": "9995.9858897",
+        "raw_delta_stroops": "0",
+        "raw_delta_xlm": "+0.0000000",
+        "fees_paid_stroops": "0",
+        "fees_paid_xlm": "0.0000000",
+        "protocol_delta_stroops": "0",
+        "protocol_delta_xlm": "+0.0000000"
+      },
+      "lyingProvider": {
+        "before_stroops": "100000000000",
+        "after_stroops": "99949953495",
+        "before_xlm": "10000.0000000",
+        "after_xlm": "9994.9953495",
+        "raw_delta_stroops": "-50046505",
+        "raw_delta_xlm": "-5.0046505",
+        "fees_paid_stroops": "46505",
+        "fees_paid_xlm": "0.0046505",
+        "protocol_delta_stroops": "-50000000",
+        "protocol_delta_xlm": "-5.0000000"
+      },
+      "contract": {
+        "before_stroops": "50000000",
+        "after_stroops": "80000000",
+        "before_xlm": "5.0000000",
+        "after_xlm": "8.0000000",
+        "raw_delta_stroops": "30000000",
+        "raw_delta_xlm": "+3.0000000"
+      }
+    }
+  },
+  "balances_start": {
+    "wallets_stroops": {
+      "buyer": "99999892402",
+      "honestProvider": "100000000000",
+      "lyingProvider": "100000000000",
+      "contract": "0"
+    },
+    "wallets_xlm": {
+      "buyer": "9999.9892402",
+      "honestProvider": "10000.0000000",
+      "lyingProvider": "10000.0000000",
+      "contract": "0.0000000"
+    },
+    "bonds": {
+      "honestProvider": null,
+      "lyingProvider": null
+    }
+  },
+  "balances_end": {
+    "wallets_stroops": {
+      "buyer": "100009700841",
+      "honestProvider": "99959858897",
+      "lyingProvider": "99949953495",
+      "contract": "80000000"
+    },
+    "wallets_xlm": {
+      "buyer": "10000.9700841",
+      "honestProvider": "9995.9858897",
+      "lyingProvider": "9994.9953495",
+      "contract": "8.0000000"
+    },
+    "bonds": {
+      "honestProvider": {
+        "ed25519_pk": "ebf9bf39de063ea919f615b16fad5891565f78d31dcd92bce0ba0f9f15e1adce",
+        "locked": "0",
+        "staked": "50000000"
+      },
+      "lyingProvider": {
+        "ed25519_pk": "14a0ebdc8e1a34463f3f47830bf0fd710cfbbf9ad3b41819b320440b03e3c622",
+        "locked": "0",
+        "staked": "30000000"
+      }
+    }
+  },
+  "overall_deltas": {
+    "buyer": {
+      "before_stroops": "99999892402",
+      "after_stroops": "100009700841",
+      "before_xlm": "9999.9892402",
+      "after_xlm": "10000.9700841",
+      "raw_delta_stroops": "9808439",
+      "raw_delta_xlm": "+0.9808439",
+      "fees_paid_stroops": "191561",
+      "fees_paid_xlm": "0.0191561",
+      "protocol_delta_stroops": "10000000",
+      "protocol_delta_xlm": "+1.0000000"
+    },
+    "honestProvider": {
+      "before_stroops": "100000000000",
+      "after_stroops": "99959858897",
+      "before_xlm": "10000.0000000",
+      "after_xlm": "9995.9858897",
+      "raw_delta_stroops": "-40141103",
+      "raw_delta_xlm": "-4.0141103",
+      "fees_paid_stroops": "141103",
+      "fees_paid_xlm": "0.0141103",
+      "protocol_delta_stroops": "-40000000",
+      "protocol_delta_xlm": "-4.0000000"
+    },
+    "lyingProvider": {
+      "before_stroops": "100000000000",
+      "after_stroops": "99949953495",
+      "before_xlm": "10000.0000000",
+      "after_xlm": "9994.9953495",
+      "raw_delta_stroops": "-50046505",
+      "raw_delta_xlm": "-5.0046505",
+      "fees_paid_stroops": "46505",
+      "fees_paid_xlm": "0.0046505",
+      "protocol_delta_stroops": "-50000000",
+      "protocol_delta_xlm": "-5.0000000"
+    },
+    "contract": {
+      "before_stroops": "0",
+      "after_stroops": "80000000",
+      "before_xlm": "0.0000000",
+      "after_xlm": "8.0000000",
+      "raw_delta_stroops": "80000000",
+      "raw_delta_xlm": "+8.0000000"
+    }
+  },
+  "transactions": [
+    {
+      "label": "upload wasm",
+      "hash": "b075ddad54f2541e7e7a792f1dd2364b87091f4a78250a31da1696e2ea262649",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/b075ddad54f2541e7e7a792f1dd2364b87091f4a78250a31da1696e2ea262649",
+      "source": "GCWASEK6V6JCXFIJNPBK35CC2WYDIU67E5RUNNOI4OSY4KNS6ZQK4GKX",
+      "ledger": 6437676,
+      "fee_charged_stroops": "53341"
+    },
+    {
+      "label": "deploy slash402",
+      "hash": "3a29c0a35652728706fe7beb366952476021dde5bb291e8cfb54733cf8d8b6dd",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/3a29c0a35652728706fe7beb366952476021dde5bb291e8cfb54733cf8d8b6dd",
+      "source": "GCWASEK6V6JCXFIJNPBK35CC2WYDIU67E5RUNNOI4OSY4KNS6ZQK4GKX",
+      "ledger": 6437677,
+      "fee_charged_stroops": "14938"
+    },
+    {
+      "label": "initialize",
+      "hash": "8c44ed951f032de03d7630c7316163990ba4308ef0030d2c66ade0d33f569b31",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/8c44ed951f032de03d7630c7316163990ba4308ef0030d2c66ade0d33f569b31",
+      "source": "GCWASEK6V6JCXFIJNPBK35CC2WYDIU67E5RUNNOI4OSY4KNS6ZQK4GKX",
+      "ledger": 6437678,
+      "fee_charged_stroops": "39319"
+    },
+    {
+      "label": "sceneA deposit_bond (5 XLM)",
+      "hash": "65a3583a3a62681a12ea0546d0f42ac0feaa562ad5829a4a9913cbeee1cf53a3",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/65a3583a3a62681a12ea0546d0f42ac0feaa562ad5829a4a9913cbeee1cf53a3",
+      "source": "GC5WANE2N5RWT7PWX5NI6SKS7HK4E4Q35XRSO3H3BE6FP4FKAHC73GM3",
+      "ledger": 6437679,
+      "fee_charged_stroops": "131252"
+    },
+    {
+      "label": "sceneA open_job",
+      "hash": "7998bdc15aac6d940ca44cce21f1f2c96e32e2d7e12411e8da685f1719bb2947",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/7998bdc15aac6d940ca44cce21f1f2c96e32e2d7e12411e8da685f1719bb2947",
+      "source": "GCWASEK6V6JCXFIJNPBK35CC2WYDIU67E5RUNNOI4OSY4KNS6ZQK4GKX",
+      "ledger": 6437680,
+      "fee_charged_stroops": "85178"
+    },
+    {
+      "label": "sceneA submit_delivery (real price)",
+      "hash": "6ab8d48ac3dbf566a791db28a325f6ec115ab960c2261faace80af80e549cb44",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/6ab8d48ac3dbf566a791db28a325f6ec115ab960c2261faace80af80e549cb44",
+      "source": "GC5WANE2N5RWT7PWX5NI6SKS7HK4E4Q35XRSO3H3BE6FP4FKAHC73GM3",
+      "ledger": 6437681,
+      "fee_charged_stroops": "9851"
+    },
+    {
+      "label": "sceneA settle_job",
+      "hash": "65ed67a367769afbc0e8b3f1918a5a85539c41852ad16ac40c9c82b7a0f27c35",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/65ed67a367769afbc0e8b3f1918a5a85539c41852ad16ac40c9c82b7a0f27c35",
+      "source": "GCWASEK6V6JCXFIJNPBK35CC2WYDIU67E5RUNNOI4OSY4KNS6ZQK4GKX",
+      "ledger": 6437685,
+      "fee_charged_stroops": "9909"
+    },
+    {
+      "label": "sceneB deposit_bond (5 XLM)",
+      "hash": "f1455a2cc9fcfdda0873503e92a958b803731e9474c1ef676f03d5e322a537db",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/f1455a2cc9fcfdda0873503e92a958b803731e9474c1ef676f03d5e322a537db",
+      "source": "GDH6TQ7EGHLGHHCLUK57N7RYWZJAAFEGXRELLQILOZRNXAXP7AJX7N6I",
+      "ledger": 6437686,
+      "fee_charged_stroops": "36654"
+    },
+    {
+      "label": "sceneB open_job",
+      "hash": "49e05589e908467e4450d193f0decacad512b7b94b7e57ebff12fc968bf9f42e",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/49e05589e908467e4450d193f0decacad512b7b94b7e57ebff12fc968bf9f42e",
+      "source": "GCWASEK6V6JCXFIJNPBK35CC2WYDIU67E5RUNNOI4OSY4KNS6ZQK4GKX",
+      "ledger": 6437687,
+      "fee_charged_stroops": "85178"
+    },
+    {
+      "label": "sceneB submit_delivery (oracle * 1.30)",
+      "hash": "6396e9b6cde7fc71087c7ea94519fbb7d5d580c5805d7393d3db47994123fe94",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/6396e9b6cde7fc71087c7ea94519fbb7d5d580c5805d7393d3db47994123fe94",
+      "source": "GDH6TQ7EGHLGHHCLUK57N7RYWZJAAFEGXRELLQILOZRNXAXP7AJX7N6I",
+      "ledger": 6437688,
+      "fee_charged_stroops": "9851"
+    },
+    {
+      "label": "sceneB dispute_oracle (slash + refund)",
+      "hash": "2286fe23b005d87229139688c7be1bb90e971d45f53ec0640b954e6b2dacd7c2",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/2286fe23b005d87229139688c7be1bb90e971d45f53ec0640b954e6b2dacd7c2",
+      "source": "GCWASEK6V6JCXFIJNPBK35CC2WYDIU67E5RUNNOI4OSY4KNS6ZQK4GKX",
+      "ledger": 6437689,
+      "fee_charged_stroops": "11296"
+    }
+  ]
+}
